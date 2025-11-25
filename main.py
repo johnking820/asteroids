@@ -5,6 +5,8 @@ from logger import log_state
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    pygame.time.Clock()
+    dt = 0
     
     while True:
         log_state()
@@ -14,6 +16,9 @@ def main():
                 return
         screen.fill("black")
         pygame.display.flip()
+        pygame.time.Clock().tick(60)
+        dt = pygame.time.Clock().tick(60) / 1000
+        
 
 
 if __name__ == "__main__":
