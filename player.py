@@ -5,7 +5,10 @@ import constants
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, constants.PLAYER_RADIUS)
+        for container in self.containers:
+            container.add(self)
         self.rotation = 0
+        
         
     # in the Player class
     def triangle(self):
